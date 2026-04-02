@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyBuzz News Cards</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans Tamil', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0a1628;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #e63946 0%, #c1121f 100%);
+            border-radius: 2px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+        .card:nth-child(7) { animation-delay: 0.7s; }
+        .card:nth-child(8) { animation-delay: 0.8s; }
+        .card:nth-child(9) { animation-delay: 0.9s; }
+        .card:nth-child(10) { animation-delay: 1.0s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-image-wrapper {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.15);
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, #e63946 0%, #c1121f 100%);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(230,57,70,0.3);
+            z-index: 2;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            transition: color 0.3s ease;
+        }
+
+        .card:hover h3 {
+            color: #e63946;
+        }
+
+        .tamil-text {
+            font-family: 'Noto Sans Tamil', sans-serif;
+            font-size: 1rem;
+            color: #666;
+            font-weight: 500;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .read-time {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .read-more-btn {
+            color: #e63946;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.3s ease;
+        }
+
+        .read-more-btn:hover {
+            gap: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 15px;
+            }
+            
+            .card-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="section-title">Latest News Updates</h1>
+        
+        <div class="news-grid">
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&q=80" alt="India Economy">
+                    <span class="category-badge">Economy</span>
+                </div>
+                <div class="card-content">
+                    <h3>India Economy Growth Increases</h3>
+                    <p class="tamil-text">இந்திய பொருளாதாரம் வளர்ச்சி அதிகரிப்பு</p>
+                    <div class="card-meta">
+                        <span class="read-time"><i class="far fa-clock"></i> 3 min read</span>
+                        <a href="#" class="read-more-btn">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=600&q=80" alt="Election">
+                    <span class="category-badge">Politics</span>
+                </div>
+                <div class="card-content">
+                    <h3>Election Campaigns Intensify Across States</h3>
+                    <p class="tamil-text">மாநிலங்களில் தேர்தல் பிரசாரம் தீவிரம்</p>
+                    <div class="card-meta">
+                        <span class="read-time"><i class="far fa-clock"></i> 5 min read</span>
+                        <a href="#" class="read-more-btn">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600&q=80" alt="Football">
+                    <span class="category-badge">Sports</span>
+                </div>
+                <div class="card-content">
+                    <h3>Football League Final Thrills Fans</h3>
+                    <p class="tamil-text">கால்பந்து இறுதிப்போட்டி ரசிகர்களை உற்சாகப்படுத்தியது</p>
+                    <div class="card-meta">
+                        <span class="read-time"><i class="far fa-clock"></i> 4 min read</span>
+                        <a href="#" class="read-more-btn">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&q=80" alt="Hollywood">
+                    <span class="category-badge">Entertainment</span>
+                </div>
+                <div class="card-content">
+                    <h3>Hollywood Movie Breaks Box Office Records</h3>
+                    <p class="tamil-text">ஹாலிவுட் படம் வசூல் சாதனை படைத்தது</p>
+                    <div class="card-meta">
+                        <span class="read-time"><i class="far fa-clock"></i> 3 min read</span>
+                        <a href="#" class="read-more-btn">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=600&q=80" alt="Kollywood">
+                    <span class="category-badge">Cinema</span>
+                </div>
+                <div class="card-content">
+                    <h3>Top Tamil Actor Announces New Film</h3>
+                    <p class="tamil-text">முக்கிய தமிழ் நடிகர் புதிய படம் அறிவிப்பு</p>
+                    <div class="card-meta">
+                        <span class="read-time"><i class="far fa-clock"></i> 2 min read</span>
+                        <a href="#" class="read-more-btn">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=600&q=80" alt="Startup">
+                    <span class="category-badge">Business</span>
+                </div>
+                <div class="card-content">
+                    <h3>Startups Rise Rapidly in India</h3>
+                    <p class="tamil-text">இந்தியாவில் ஸ்டார்ட்அப் வளர்ச்சி அதிகரிப்பு</p>
+                    <div class="card-meta">
+                        <span class="read-time"><i class="far fa-clock"></i> 4 min read</span>
+                        <a href="#" class="read-more-btn">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&q=80" alt="Space">
+                    <span class="category-badge">Science</span>
+                </div>
+                <div class="card-content">
+                    <h3>Space Mission Success by Scientists</h3>
+                    <p class="tamil-text">விண்வெளி திட்டத்தில் விஞ்ஞானிகள் வெற்றி</p>
+                    <div class="card-meta">
+                        <span class="read-time"><i class="far fa-clock"></i> 6 min read</span>
+                        <a href="#" class="read-more-btn">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Health">
+                    <span class="category-badge">Health</span>
+                </div>
+                <div class="card-content">
+                    <h3>Health Awareness Campaign Launched</h3>
+                    <p class="tamil-text">சுகாதார விழிப்புணர்வு திட்டம் தொடக்கம்</p>
+                    <div class="card-meta">
+                        <span class="read-time"><i class="far fa-clock"></i> 3 min read</span>
+                        <a href="#" class="read-more-btn">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80" alt="Stock Market">
+                    <span class="category-badge">Finance</span>
+                </div>
+                <div class="card-content">
+                    <h3>Stock Market Shows Positive Trend</h3>
+                    <p class="tamil-text">பங்குச்சந்தை உயர்வு பாதையில்</p>
+                    <div class="card-meta">
+                        <span class="read-time"><i class="far fa-clock"></i> 4 min read</span>
+                        <a href="#" class="read-more-btn">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" alt="Education">
+                    <span class="category-badge">Education</span>
+                </div>
+                <div class="card-content">
+                    <h3>New Education Policy Announced</h3>
+                    <p class="tamil-text">புதிய கல்வி கொள்கை அறிவிப்பு</p>
+                    <div class="card-meta">
+                        <span class="read-time"><i class="far fa-clock"></i> 5 min read</span>
+                        <a href="#" class="read-more-btn">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scroll behavior
+        document.querySelectorAll('.read-more-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                // Add your click handler here
+                console.log('Card clicked');
+            });
+        });
+    </script>
+</body>
+</html>
